@@ -1,0 +1,7 @@
+= Hello API 문서
+:toc: left
+
+== 인사
+
+include::{snippets}/hello/http-request.adoc[]
+include::{snippets}/hello/http-response.adoc[]

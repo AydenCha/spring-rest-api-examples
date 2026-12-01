@@ -1,0 +1,8 @@
+components:
+  examples:
+    PostExample:
+      summary: 게시글 예시
+      value:
+        id: 1
+        title: 샘플 제목
+        content: 본문입니다

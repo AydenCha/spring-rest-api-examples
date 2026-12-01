@@ -1,0 +1,10 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: product-route
+              uri: lb://product-service   # product-service라는 이름의 서버들 가운데 하나로 전달
+              predicates:
+                - Path=/api/v1/products/** # 이 경로로 들어온 요청에 이 규칙을 적용
