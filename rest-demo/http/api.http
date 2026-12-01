@@ -1,0 +1,86 @@
+### 목록 조회 (페이지)
+GET http://localhost:8080/api/v1/articles?page=0&size=2
+
+### 작성자 필터
+GET http://localhost:8080/api/v1/articles?author=ayden
+
+### 단건 조회
+GET http://localhost:8080/api/v1/articles/1
+
+### 조건부 조회 (ETag가 같으면 304)
+GET http://localhost:8080/api/v1/articles/1
+If-None-Match: "article-1-v1"
+
+### 생성 (201 + Location)
+POST http://localhost:8080/api/v1/articles
+Content-Type: application/json
+
+{
+  "title": "새 글",
+  "content": "본문",
+  "author": "ayden"
+}
+
+### 검증 실패 (400)
+POST http://localhost:8080/api/v1/articles
+Content-Type: application/json
+
+{
+  "title": "",
+  "content": "본문",
+  "author": "ayden"
+}
+
+### 전체 수정 (PUT)
+PUT http://localhost:8080/api/v1/articles/1
+Content-Type: application/json
+
+{
+  "title": "바뀐 제목",
+  "content": "바뀐 본문"
+}
+
+### 부분 수정 (PATCH)
+PATCH http://localhost:8080/api/v1/articles/1
+Content-Type: application/json
+
+{
+  "title": "제목만 수정"
+}
+
+### 삭제 (204)
+DELETE http://localhost:8080/api/v1/articles/3
+
+### 없는 리소스 (404)
+GET http://localhost:8080/api/v1/articles/9999
+
+### 지원하지 않는 메서드 (405)
+PUT http://localhost:8080/api/v1/articles
+
+### 댓글 목록 (중첩 URI)
+GET http://localhost:8080/api/v1/articles/1/comments
+
+### 댓글 작성
+POST http://localhost:8080/api/v1/articles/1/comments
+Content-Type: application/json
+
+{
+  "writer": "minji",
+  "body": "좋은 글이네요"
+}
+
+### 댓글 단건 (독립 URI)
+GET http://localhost:8080/api/v1/comments/1
+
+### v2: 링크 포함 응답 (HATEOAS)
+GET http://localhost:8080/api/v2/articles/1
+
+### 헤더 기반 버전
+GET http://localhost:8080/api/articles/1
+X-API-VERSION: 2
+
+### Swagger UI
+GET http://localhost:8080/swagger-ui.html
+
+### OpenAPI 문서 JSON
+GET http://localhost:8080/v3/api-docs

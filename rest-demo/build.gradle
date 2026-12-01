@@ -1,0 +1,65 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.2'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'org.asciidoctor.jvm.convert' version '4.0.5'   // REST Docs: adoc -> html
+}
+
+group = 'com.codeit'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    asciidoctorExt
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    snippetsDir = file('build/generated-snippets')
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-hateoas'
+    // Swagger UI: /swagger-ui.html, 문서 JSON: /v3/api-docs
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-restdocs'
+    testImplementation 'org.springframework.restdocs:spring-restdocs-mockmvc'
+    asciidoctorExt 'org.springframework.restdocs:spring-restdocs-asciidoctor'
+}
+
+// Spring REST Docs 4의 Asciidoctor 확장은 AsciidoctorJ 3.x에서만 동작합니다.
+// asciidoctor 플러그인 4.0.5의 기본값(2.5.7)을 그대로 두면 asciidoctor 작업이 AbstractMethodError로 실패합니다.
+asciidoctorj {
+    version = '3.0.0'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    outputs.dir snippetsDir
+}
+
+tasks.named('asciidoctor') {
+    configurations 'asciidoctorExt'
+    inputs.dir snippetsDir
+    dependsOn test
+}
+
+// 만든 HTML 문서를 실행 jar 안의 static/docs에 넣어 /docs/index.html로 제공합니다.
+tasks.named('bootJar') {
+    dependsOn asciidoctor
+    from(asciidoctor.outputDir) {
+        into 'BOOT-INF/classes/static/docs'
+    }
+}
